@@ -105,9 +105,7 @@
     .btn-primary { border-color: transparent; background: linear-gradient(115deg,#9b75e8,#7759cc); color: white; }
     .btn-quiet { background: #ffffff10; backdrop-filter: blur(8px); }
     :root[data-theme="light"] .btn-quiet { background: #fff9; }
-    .hero-art { position: absolute; top: 50%; right: 12%; width: 190px; height: 250px; transform: translateY(-50%) rotate(5deg); border: 1px solid #ffffff24; border-radius: 12px; background: linear-gradient(155deg,#b2b4d02b,#17151e88), radial-gradient(ellipse at 50% 28%,#edcbba 0 9%,transparent 9.5%), radial-gradient(ellipse at 50% 36%,#57426f 0 17%,transparent 17.5%), radial-gradient(ellipse at 50% 69%,#9899bc 0 29%,transparent 29.5%), linear-gradient(160deg,#958eb1,#222432 55%,#5f4e72); box-shadow: 0 25px 55px #09090c80, inset 0 0 0 5px #ffffff08; }
-    .hero-art::before { position: absolute; inset: 10px; border: 1px solid #ffffff36; border-radius: 6px; content: ""; }
-    .hero-art::after { position: absolute; right: 14px; bottom: 17px; color: #ffffffbd; font-size: 9px; font-weight: 800; letter-spacing: 2px; writing-mode: vertical-rl; content: "BEYOND THE JOURNEY"; }
+    .hero-art { position: absolute; top: 50%; right: 12%; width: 190px; height: 250px; transform: translateY(-50%) rotate(5deg); border: 1px solid #ffffff24; border-radius: 12px; background: radial-gradient(ellipse at 50% 30%,#eac2aa 0 10%,transparent 11%),linear-gradient(145deg,#958eb1,#222432 55%,#5f4e72); object-fit: cover; box-shadow: 0 25px 55px #09090c80, inset 0 0 0 5px #ffffff08; }
     .section { margin-top: 31px; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; }
@@ -126,24 +124,24 @@
     .anime-card { min-width: 0; }
     .poster-button { position: relative; width: 100%; display: block; overflow: hidden; aspect-ratio: 3 / 4; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--poster); text-align: left; cursor: pointer; isolation: isolate; transition: transform .2s,box-shadow .2s; }
     .poster-button:hover { transform: translateY(-3px); box-shadow: 0 11px 24px #0003; }
-    .poster-button::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(160deg,transparent 22%,#08070b1a 52%,#09080dc9 100%); content: ""; }
-    .poster-sun { position: absolute; top: 13%; right: 13%; width: 42%; aspect-ratio: 1; border-radius: 50%; background: #fff5; filter: blur(.3px); }
-    .poster-orbit { position: absolute; top: 11%; right: -14%; width: 75%; aspect-ratio: 1; border: 1px solid #ffffff4d; border-radius: 50%; transform: rotate(-25deg) scaleY(.48); }
-    .poster-mark { position: absolute; top: 31%; left: 0; width: 100%; color: #ffffff99; font-size: clamp(65px,9vw,120px); font-weight: 800; letter-spacing: -9px; line-height: .8; text-align: center; text-shadow: 0 7px 22px #0504096e; }
-    .poster-title { position: absolute; right: 13px; bottom: 29px; left: 13px; color: white; font-size: 13px; font-weight: 800; letter-spacing: -.25px; line-height: 1.15; text-shadow: 0 2px 12px #08070c; }
-    .poster-tag { position: absolute; bottom: 13px; left: 13px; color: #ffffffb8; font-size: 8px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
+    .poster-image { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+    .poster-button::before { position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg,#08070b15 10%,transparent 35%,#09080d20 52%,#09080de8 100%); content: ""; pointer-events: none; }
+    .poster-button::after { position: absolute; z-index: 0; inset: 0; display: grid; place-items: center; color: #ffffff85; font-size: 54px; font-weight: 800; letter-spacing: -2px; content: attr(data-fallback); }
+    .poster-button:hover .poster-image { transform: scale(1.035); }
+    .poster-title { position: absolute; z-index: 3; right: 11px; bottom: 27px; left: 11px; display: -webkit-box; overflow: hidden; color: white; font-size: 11px; font-weight: 800; letter-spacing: -.15px; line-height: 1.2; text-shadow: 0 2px 12px #08070c; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .poster-tag { position: absolute; z-index: 3; bottom: 11px; left: 11px; color: #ffffffd4; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 1px 5px #000; }
     .rank { position: absolute; top: 9px; left: 9px; min-width: 27px; height: 25px; display: grid; place-items: center; border: 1px solid #ffffff24; border-radius: 7px; background: #101014a8; color: #fff; font-size: 10px; font-weight: 800; backdrop-filter: blur(8px); }
     .heart-btn { position: absolute; top: 8px; right: 8px; width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid #ffffff24; border-radius: 8px; background: #101014a8; color: #fff; cursor: pointer; opacity: 0; backdrop-filter: blur(8px); transition: opacity .16s,color .16s; }
     .anime-card:hover .heart-btn, .heart-btn.is-favorite { opacity: 1; }
     .heart-btn.is-favorite { color: #ff91ac; }
     .heart-btn svg { width: 14px; height: 14px; }
     .card-info { padding: 9px 2px 0; }
-    .card-title { display: block; overflow: hidden; color: var(--text); font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .card-title { display: -webkit-box; min-height: 43px; overflow: hidden; color: var(--text); font-size: 11px; font-weight: 700; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
     .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; color: var(--muted); font-size: 10px; }
     .card-meta .rating { white-space: nowrap; }
     .progress-card { display: grid; grid-template-columns: 61px minmax(0,1fr); align-items: center; gap: 11px; min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); }
     .mini-poster { position: relative; width: 61px; height: 66px; overflow: hidden; border-radius: 7px; background: var(--poster); }
-    .mini-poster::after { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 26px; font-weight: 800; content: attr(data-mark); }
+    .mini-poster::after { position: absolute; z-index: 0; inset: 0; display: grid; place-items: center; color: #fff; font-size: 26px; font-weight: 800; content: attr(data-mark); }
     .progress-copy { min-width: 0; }
     .progress-copy strong { display: block; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
     .progress-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
@@ -184,7 +182,24 @@
     .dialog-close { position: absolute; top: 12px; right: 12px; z-index: 2; }
     .detail-layout { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 23px; padding: 25px; }
     .detail-poster { position: relative; min-height: 270px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--poster); }
-    .detail-poster::before { position: absolute; inset: 0; display: grid; place-items: center; color: #ffffff99; font-size: 100px; font-weight: 850; content: attr(data-mark); }
+    .detail-poster::before { position: absolute; inset: 0; display: grid; place-items: center; color: #ffffff99; font-size: 62px; font-weight: 850; content: attr(data-mark); }
+    .detail-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .detail-poster:has(img)::before { display: none; }
+    .catalog-notice { margin: 0 0 11px; color: var(--muted); font-size: 11px; }
+    .catalog-notice.error { color: var(--danger); }
+    .catalog-more { display: flex; justify-content: center; margin: 22px 0; }
+    .season-list { display: grid; gap: 7px; margin-top: 15px; }
+    .season-list h3 { margin: 0; font-size: 12px; }
+    .season-list a { color: var(--accent); font-size: 11px; text-decoration: none; }
+    .season-list a:hover { text-decoration: underline; }
+    .detail-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+    .detail-links .btn { font-size: 10px; }
+    .episode-list { margin-top: 16px; }
+    .episode-list h3 { margin: 0 0 7px; font-size: 12px; }
+    .episode-list ol { max-height: 225px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+    .episode-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+    .episode-list li strong { display: block; font-size: 10px; }
+    .episode-list li small { display: block; color: var(--muted); font-size: 9px; }
     .detail-copy { padding-top: 15px; }
     .detail-copy h2 { margin: 6px 0 6px; font-size: 25px; letter-spacing: -.7px; line-height: 1.1; }
     .detail-copy p { color: var(--muted); font-size: 12px; line-height: 1.7; }
@@ -237,7 +252,6 @@
       .cards::-webkit-scrollbar { display: none; }
       .cards .anime-card { width: 142px; flex: 0 0 142px; }
       .cards .anime-card:nth-child(n+5) { display: block; }
-      .poster-mark { font-size: 83px; }
       .catalog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 11px; }
       .catalog-grid .heart-btn { opacity: 1; }
       .toolbar { gap: 7px; }
@@ -288,34 +302,170 @@
   <input id="import-file" type="file" accept="application/json,.json" hidden>
   <script>
     const anime = [
-      {id:"frieren",title:"Frieren: Beyond Journey’s End",short:"Frieren",mark:"葬",genre:["Fantasy","Aventure","Drame"],year:2023,episodes:28,rating:9.3,status:"Terminé",studio:"Madhouse",color:"linear-gradient(145deg,#596c73,#8b9b93 47%,#d4b68f)",description:"Après la victoire contre le Roi démon, l’elfe Frieren entame un nouveau voyage. À travers les rencontres et les souvenirs, elle découvre peu à peu ce que signifie vraiment le temps passé avec les autres.",schedule:"Mardi",release:"21:00"},
-      {id:"solo-leveling",title:"Solo Leveling",short:"Solo Leveling",mark:"影",genre:["Action","Fantasy"],year:2024,episodes:12,rating:8.6,status:"Terminé",studio:"A-1 Pictures",color:"linear-gradient(145deg,#17263a,#2e4382 52%,#aa79ce)",description:"Dans un monde où des chasseurs affrontent des monstres, Sung Jinwoo obtient un pouvoir unique qui lui permet de progresser sans limites.",schedule:"Samedi",release:"18:30"},
-      {id:"demon-slayer",title:"Demon Slayer: Kimetsu no Yaiba",short:"Demon Slayer",mark:"滅",genre:["Action","Fantasy"],year:2019,episodes:55,rating:8.5,status:"Terminé",studio:"ufotable",color:"linear-gradient(145deg,#39232a,#a34253 55%,#e8a47f)",description:"Après une tragédie, Tanjiro rejoint les pourfendeurs de démons avec un espoir : sauver sa sœur et protéger les autres du même destin.",schedule:"Dimanche",release:"19:00"},
+      {id:"frieren",title:"Frieren: Beyond Journey’s End",short:"Frieren",mark:"葬",genre:["Fantastique","Aventure","Drame"],year:2023,episodes:28,rating:9.3,status:"Terminé",studio:"Madhouse",color:"linear-gradient(145deg,#596c73,#8b9b93 47%,#d4b68f)",description:"Après la victoire contre le Roi démon, l’elfe Frieren entame un nouveau voyage. À travers les rencontres et les souvenirs, elle découvre peu à peu ce que signifie vraiment le temps passé avec les autres.",schedule:"Mardi",release:"21:00"},
+      {id:"solo-leveling",title:"Solo Leveling",short:"Solo Leveling",mark:"影",genre:["Action","Fantastique"],year:2024,episodes:12,rating:8.6,status:"Terminé",studio:"A-1 Pictures",color:"linear-gradient(145deg,#17263a,#2e4382 52%,#aa79ce)",description:"Dans un monde où des chasseurs affrontent des monstres, Sung Jinwoo obtient un pouvoir unique qui lui permet de progresser sans limites.",schedule:"Samedi",release:"18:30"},
+      {id:"demon-slayer",title:"Demon Slayer: Kimetsu no Yaiba",short:"Demon Slayer",mark:"滅",genre:["Action","Fantastique"],year:2019,episodes:55,rating:8.5,status:"Terminé",studio:"ufotable",color:"linear-gradient(145deg,#39232a,#a34253 55%,#e8a47f)",description:"Après une tragédie, Tanjiro rejoint les pourfendeurs de démons avec un espoir : sauver sa sœur et protéger les autres du même destin.",schedule:"Dimanche",release:"19:00"},
       {id:"jujutsu-kaisen",title:"Jujutsu Kaisen",short:"Jujutsu Kaisen",mark:"呪",genre:["Action","Surnaturel"],year:2020,episodes:47,rating:8.6,status:"Terminé",studio:"MAPPA",color:"linear-gradient(145deg,#20233f,#5854a0 55%,#bd8ab0)",description:"Yuji Itadori rejoint une école d’exorcisme après avoir avalé un objet maudit. Il entre dans une bataille qui dépasse tout ce qu’il imaginait.",schedule:"Vendredi",release:"23:00"},
       {id:"one-piece",title:"One Piece",short:"One Piece",mark:"海",genre:["Aventure","Action","Comédie"],year:1999,episodes:1100,rating:9.0,status:"En cours",studio:"Toei Animation",color:"linear-gradient(145deg,#2c6480,#4fb8b6 52%,#f3c76e)",description:"Monkey D. Luffy prend la mer avec son équipage pour trouver le légendaire trésor One Piece et devenir le roi des pirates.",schedule:"Dimanche",release:"09:30"},
       {id:"blue-lock",title:"Blue Lock",short:"Blue Lock",mark:"青",genre:["Sport","Drame"],year:2022,episodes:38,rating:8.1,status:"Terminé",studio:"8bit",color:"linear-gradient(145deg,#102947,#176ea2 55%,#73d3d5)",description:"Pour créer le meilleur attaquant du Japon, trois cents jeunes joueurs participent à une compétition aussi intense qu’imprévisible.",schedule:"Samedi",release:"20:00"},
-      {id:"attack-on-titan",title:"L’Attaque des Titans",short:"Attack on Titan",mark:"進",genre:["Action","Drame","Fantasy"],year:2013,episodes:87,rating:9.1,status:"Terminé",studio:"MAPPA",color:"linear-gradient(145deg,#334137,#806849 55%,#cda67c)",description:"Derrière les murs qui protègent l’humanité se cache un monde bouleversant. Eren et ses amis cherchent à comprendre la vérité sur les titans.",schedule:""},
+      {id:"attack-on-titan",title:"L’Attaque des Titans",short:"Attack on Titan",mark:"進",genre:["Action","Drame","Fantastique"],year:2013,episodes:87,rating:9.1,status:"Terminé",studio:"MAPPA",color:"linear-gradient(145deg,#334137,#806849 55%,#cda67c)",description:"Derrière les murs qui protègent l’humanité se cache un monde bouleversant. Eren et ses amis cherchent à comprendre la vérité sur les titans.",schedule:""},
       {id:"spy-family",title:"SPY x FAMILY",short:"SPY x FAMILY",mark:"家",genre:["Comédie","Action"],year:2022,episodes:37,rating:8.4,status:"En cours",studio:"Wit Studio",color:"linear-gradient(145deg,#233a34,#779975 55%,#c8b786)",description:"Un espion, une télépathe et une tueuse à gages forment une famille pas comme les autres, chacun cachant sa véritable identité.",schedule:"Samedi",release:"22:00"},
       {id:"chainsaw-man",title:"Chainsaw Man",short:"Chainsaw Man",mark:"鋸",genre:["Action","Surnaturel"],year:2022,episodes:12,rating:8.4,status:"Terminé",studio:"MAPPA",color:"linear-gradient(145deg,#351d20,#a33e34 55%,#e19657)",description:"Endetté et seul, Denji fusionne avec son démon-tronçonneuse. Une nouvelle vie commence, pleine de dangers et de petits rêves.",schedule:""},
       {id:"haikyuu",title:"Haikyu!!",short:"Haikyu!!",mark:"排",genre:["Sport","Comédie"],year:2014,episodes:85,rating:8.8,status:"Terminé",studio:"Production I.G",color:"linear-gradient(145deg,#293b35,#6f9c59 55%,#e2af55)",description:"Shoyo Hinata rêve de briller au volley malgré sa petite taille. Son énergie va transformer l’équipe du lycée Karasuno.",schedule:""},
       {id:"apothecary-diaries",title:"Les Carnets de l’Apothicaire",short:"Apothecary Diaries",mark:"薬",genre:["Mystère","Drame"],year:2023,episodes:24,rating:8.9,status:"Terminé",studio:"TOHO animation",color:"linear-gradient(145deg,#3b3338,#a15c70 55%,#ddba83)",description:"Apothicaire curieuse et pragmatique, Maomao se retrouve au cœur des intrigues du palais impérial et résout ses mystères médicaux.",schedule:""},
-      {id:"violet-evergarden",title:"Violet Evergarden",short:"Violet Evergarden",mark:"紫",genre:["Drame","Fantasy"],year:2018,episodes:13,rating:8.7,status:"Terminé",studio:"Kyoto Animation",color:"linear-gradient(145deg,#394a5d,#7c90a6 55%,#d3b49b)",description:"Après la guerre, Violet apprend à comprendre les émotions humaines en écrivant des lettres pour ceux qui n’arrivent pas à trouver leurs mots.",schedule:""},
+      {id:"violet-evergarden",title:"Violet Evergarden",short:"Violet Evergarden",mark:"紫",genre:["Drame","Fantastique"],year:2018,episodes:13,rating:8.7,status:"Terminé",studio:"Kyoto Animation",color:"linear-gradient(145deg,#394a5d,#7c90a6 55%,#d3b49b)",description:"Après la guerre, Violet apprend à comprendre les émotions humaines en écrivant des lettres pour ceux qui n’arrivent pas à trouver leurs mots.",schedule:""},
       {id:"mob-psycho",title:"Mob Psycho 100",short:"Mob Psycho 100",mark:"霊",genre:["Action","Comédie","Surnaturel"],year:2016,episodes:37,rating:8.8,status:"Terminé",studio:"Bones",color:"linear-gradient(145deg,#34304a,#7567a8 55%,#d49c6c)",description:"Shigeo, collégien aux pouvoirs psychiques immenses, essaie simplement de grandir et de trouver sa place sans perdre le contrôle.",schedule:""},
       {id:"your-name",title:"Your Name.",short:"Your Name.",mark:"君",genre:["Romance","Drame"],year:2016,episodes:1,rating:8.8,status:"Film",studio:"CoMix Wave Films",color:"linear-gradient(145deg,#4c577f,#a686a7 55%,#f0bc86)",description:"Deux adolescents qui ne se sont jamais rencontrés se réveillent parfois dans le corps de l’autre. Une histoire de liens, de mémoire et de destin.",schedule:""},
       {id:"vinland-saga",title:"Vinland Saga",short:"Vinland Saga",mark:"海",genre:["Action","Drame","Aventure"],year:2019,episodes:48,rating:8.8,status:"Terminé",studio:"Wit Studio",color:"linear-gradient(145deg,#33433e,#758675 55%,#bf986b)",description:"Au milieu des guerres vikings, le jeune Thorfinn cherche un sens à la vengeance et découvre un idéal plus grand que le combat.",schedule:""},
       {id:"bocchi-the-rock",title:"Bocchi the Rock!",short:"Bocchi the Rock!",mark:"音",genre:["Comédie","Musique"],year:2022,episodes:12,rating:8.7,status:"Terminé",studio:"CloverWorks",color:"linear-gradient(145deg,#473344,#a34c76 55%,#efb4a1)",description:"Hitori Gotoh sait jouer de la guitare mais n’ose pas parler aux autres. Un groupe de musique va l’aider à sortir doucement de sa coquille.",schedule:""},
-      {id:"delicious-in-dungeon",title:"Gloutons & Dragons",short:"Delicious in Dungeon",mark:"迷",genre:["Fantasy","Aventure","Comédie"],year:2024,episodes:24,rating:8.1,status:"Terminé",studio:"Trigger",color:"linear-gradient(145deg,#365043,#84a66e 55%,#d4b575)",description:"Pour sauver leur amie, un groupe d’aventuriers explore un donjon et cuisine les monstres qu’il rencontre en chemin.",schedule:""},
-      {id:"arcane",title:"Arcane",short:"Arcane",mark:"⚙",genre:["Action","Drame","Fantasy"],year:2021,episodes:18,rating:9.0,status:"Terminé",studio:"Fortiche",color:"linear-gradient(145deg,#22363e,#477c7d 55%,#d29772)",description:"Dans les cités opposées de Piltover et Zaun, deux sœurs voient leurs chemins se séparer au milieu des tensions et d’une technologie nouvelle.",schedule:""}
+      {id:"delicious-in-dungeon",title:"Gloutons & Dragons",short:"Delicious in Dungeon",mark:"迷",genre:["Fantastique","Aventure","Comédie"],year:2024,episodes:24,rating:8.1,status:"Terminé",studio:"Trigger",color:"linear-gradient(145deg,#365043,#84a66e 55%,#d4b575)",description:"Pour sauver leur amie, un groupe d’aventuriers explore un donjon et cuisine les monstres qu’il rencontre en chemin.",schedule:""},
+      {id:"arcane",title:"Arcane",short:"Arcane",mark:"⚙",genre:["Action","Drame","Fantastique"],year:2021,episodes:18,rating:9.0,status:"Terminé",studio:"Fortiche",color:"linear-gradient(145deg,#22363e,#477c7d 55%,#d29772)",description:"Dans les cités opposées de Piltover et Zaun, deux sœurs voient leurs chemins se séparer au milieu des tensions et d’une technologie nouvelle.",schedule:""}
     ];
+    const posterImages = {
+      frieren:"https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
+      "solo-leveling":"https://cdn.myanimelist.net/images/anime/1801/142390l.jpg",
+      "demon-slayer":"https://cdn.myanimelist.net/images/anime/1286/99889l.jpg",
+      "jujutsu-kaisen":"https://cdn.myanimelist.net/images/anime/1171/109222l.jpg",
+      "one-piece":"https://cdn.myanimelist.net/images/anime/6/73245l.jpg",
+      "blue-lock":"https://cdn.myanimelist.net/images/anime/1258/126929l.jpg",
+      "attack-on-titan":"https://cdn.myanimelist.net/images/anime/1000/110531l.jpg"
+    };
+    anime.forEach(item=>{item.image=posterImages[item.id]||"";});
+    const API_BASE="https://api.jikan.moe/v4";
+    const apiItems=[];
+    let apiPage=0, apiHasNext=false, apiLoading=false, apiError="", apiAbort=null, searchTimer, apiTerm="";
+    const frenchTitlesById={"frieren":"Frieren","attack-on-titan":"L’Attaque des Titans","apothecary-diaries":"Les Carnets de l’Apothicaire","delicious-in-dungeon":"Gloutons & Dragons"};
+    const frenchShorts={"attack-on-titan":"L’Attaque des Titans","apothecary-diaries":"Les Carnets de l’Apothicaire","delicious-in-dungeon":"Gloutons & Dragons"};
+    const frenchTitles={
+      "frieren: beyond journeys end":"Frieren",
+      "attack on titan":"L’Attaque des Titans",
+      "the apothecary diaries":"Les Carnets de l’Apothicaire",
+      "delicious in dungeon":"Gloutons & Dragons",
+      "haikyu!!":"Haikyu!!",
+      "your name.":"Your Name."
+    };
+    const frenchGenres={Adventure:"Aventure",Drama:"Drame",Fantasy:"Fantastique",Mystery:"Mystère",Comedy:"Comédie",SciFi:"Science-fiction","Sci-Fi":"Science-fiction","Slice of Life":"Tranche de vie",Supernatural:"Surnaturel",Suspense:"Suspense",Romance:"Romance",Sports:"Sport",Music:"Musique",Action:"Action",AwardWinning:"Récompensé","Award Winning":"Récompensé",Gourmet:"Cuisine","Girls Love":"Romance","Boys Love":"Romance","Avant Garde":"Avant-garde",Horror:"Horreur",Ecchi:"Ecchi"};
+    const normalizeText=value=>String(value||"").toLocaleLowerCase("fr").normalize("NFD").replace(/\p{Diacritic}/gu,"").replace(/[’']/g,"").trim();
+    const displayedTitle=item=>item.frenchTitle||frenchTitlesById[item.id]||frenchTitles[normalizeText(item.title)]||item.title;
+    const displayedShort=item=>item.frenchShort||frenchShorts[item.id]||item.short||displayedTitle(item);
+    const initials=value=>String(value||"AN").split(/\s+/).filter(Boolean).slice(0,2).map(part=>[...part][0]).join("").toLocaleUpperCase("fr");
+    const catalog=()=>[...anime,...apiItems];
+    function localMatch(record) {
+      const aliases=[record.title,record.title_english,record.title_japanese].filter(Boolean).map(normalizeText);
+      return anime.find(item=>[item.title,item.short,frenchTitles[normalizeText(item.title)]].filter(Boolean).some(title=>aliases.includes(normalizeText(title))));
+    }
+    function mapJikan(record) {
+      const known=localMatch(record);
+      const image=record.images?.webp?.large_image_url||record.images?.jpg?.large_image_url||record.images?.jpg?.image_url||"";
+      const trailer=record.trailer?.url||"";
+      const mappedGenres=(record.genres||[]).map(genre=>frenchGenres[genre.name]||genre.name);
+      if(known) {
+        known.malId=record.mal_id;
+        known.image=image||known.image;
+        known.trailerUrl=trailer;
+        known.englishTitle=record.title_english||record.title;
+        known.episodes=record.episodes||known.episodes;
+        known.year=record.year||record.aired?.prop?.from?.year||known.year;
+        known.rating=record.score||known.rating;
+        known.studio=record.studios?.[0]?.name||known.studio;
+        known.genre=mappedGenres.length?mappedGenres:known.genre;
+        known.description=record.synopsis||known.description;
+        return null;
+      }
+      const sourceTitle=record.title_english||record.title||"Anime sans titre";
+      const mappedTitle=frenchTitles[normalizeText(sourceTitle)]||sourceTitle;
+      return {
+        id:`mal-${record.mal_id}`,malId:record.mal_id,title:mappedTitle,short:mappedTitle,englishTitle:sourceTitle,
+        genre:mappedGenres.length?mappedGenres:["Anime"],year:record.year||record.aired?.prop?.from?.year||"—",
+        episodes:record.episodes||0,rating:record.score||0,studio:record.studios?.[0]?.name||"Studio non renseigné",
+        color:"linear-gradient(145deg,#28354d,#665783 58%,#b68791)",image,trailerUrl:trailer,
+        description:record.synopsis||"Synopsis non disponible pour le moment.",status:""
+      };
+    }
+    function applyJikanRecords(records,page,hasNext) {
+      for(const record of records) {
+        if(!Number.isInteger(record.mal_id)) continue;
+        const mapped=mapJikan(record);
+        if(mapped&&!apiItems.some(item=>item.malId===mapped.malId)) apiItems.push(mapped);
+      }
+      apiPage=page;
+      apiHasNext=hasNext;
+    }
+    async function loadRemotePage(page=1,term=query) {
+      if(apiAbort) apiAbort.abort();
+      const controller=new AbortController();
+      apiAbort=controller;
+      const requestId=Symbol("catalog-request");
+      loadRemotePage.requestId=requestId;
+      const normalizedTerm=term.trim();
+      const endpoint=normalizedTerm
+        ?`${API_BASE}/anime?q=${encodeURIComponent(normalizedTerm)}&limit=24&page=${page}&sfw=true`
+        :`${API_BASE}/top/anime?limit=24&page=${page}&sfw=true`;
+      apiLoading=true;
+      apiError="";
+      apiTerm=normalizedTerm;
+      if(page===1) { apiItems.splice(0,apiItems.length,...Object.values(data.records||{})); apiPage=0; apiHasNext=false; }
+      render();
+      const timeout=setTimeout(()=>controller.abort(),12000);
+      try {
+        const response=await fetch(endpoint,{signal:controller.signal,headers:{Accept:"application/json"}});
+        if(!response.ok) throw new Error(response.status===429?"Le catalogue est momentanément trop sollicité. Réessaie dans un instant.":`Le catalogue a répondu ${response.status}.`);
+        const result=await response.json();
+        if(!Array.isArray(result.data)) throw new Error("Réponse de catalogue invalide.");
+        if(loadRemotePage.requestId!==requestId) return;
+        applyJikanRecords(result.data,page,Boolean(result.pagination?.has_next_page));
+      } catch(error) {
+        if(loadRemotePage.requestId!==requestId) return;
+        apiError=error.name==="AbortError"?"La recherche a expiré. Vérifie ta connexion puis réessaie.":error.message==="Failed to fetch"?"Connexion au catalogue impossible. Le catalogue local reste disponible.":error.message||"Impossible de charger le catalogue en ligne.";
+      } finally {
+        clearTimeout(timeout);
+        if(loadRemotePage.requestId===requestId) {
+          apiLoading=false;
+          render();
+        }
+      }
+    }
+    function sanitizeCachedAnime(id,item) {
+      if(!/^mal-\d+$/.test(id)||!item||item.id!==id||Number(item.malId)!==Number(id.slice(4))||!Number.isInteger(Number(item.malId))) return null;
+      if(typeof item.title!=="string"||typeof item.short!=="string"||!Array.isArray(item.genre)||!item.genre.every(genre=>typeof genre==="string")) return null;
+      const image=typeof item.image==="string"&&item.image.startsWith("https://cdn.myanimelist.net/images/anime/")?item.image:"";
+      const trailerUrl=typeof item.trailerUrl==="string"&&/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(item.trailerUrl)?item.trailerUrl:"";
+      return {
+        id,malId:Number(item.malId),title:item.title.slice(0,180),short:item.short.slice(0,180),
+        englishTitle:typeof item.englishTitle==="string"?item.englishTitle.slice(0,180):"",
+        genre:item.genre.slice(0,8).map(genre=>genre.slice(0,40)),
+        year:Number.isInteger(Number(item.year))?Number(item.year):"—",
+        episodes:Number.isInteger(item.episodes)&&item.episodes>=0?item.episodes:0,
+        rating:Number.isFinite(item.rating)?item.rating:0,
+        studio:typeof item.studio==="string"?item.studio.slice(0,100):"Studio non renseigné",
+        color:"linear-gradient(145deg,#28354d,#665783 58%,#b68791)",
+        image,trailerUrl,
+        description:typeof item.description==="string"?item.description.slice(0,3000):"Synopsis non disponible pour le moment.",
+        status:""
+      };
+    }
+    function sanitizeCachedRecords(records) {
+      if(!records||typeof records!=="object"||Array.isArray(records)) return {};
+      return Object.fromEntries(Object.entries(records).map(([id,item])=>[id,sanitizeCachedAnime(id,item)]).filter(([,item])=>item));
+    }
+    const validCatalogId=id=>typeof id==="string"&&(anime.some(item=>item.id===id)||/^mal-\d+$/.test(id));
     const featuredId = "frieren";
-    const initialData = {version:1,favorites:[],status:{},episodes:{},profile:"Alex",theme:"dark"};
+    const initialData = {version:1,favorites:[],status:{},episodes:{},records:{},profile:"Alex",theme:"dark"};
     function loadData() {
       const raw = localStorage.getItem("animeverse-data");
       if (!raw) return structuredClone(initialData);
       try {
         const parsed = JSON.parse(raw);
         if (parsed?.version !== 1 || !Array.isArray(parsed.favorites) || !parsed.status || typeof parsed.status !== "object" || Array.isArray(parsed.status) || !parsed.episodes || typeof parsed.episodes !== "object" || Array.isArray(parsed.episodes)) throw new Error("Format de sauvegarde invalide.");
-        return {...initialData,...parsed};
+        return {
+          ...initialData,...parsed,
+          favorites:[...new Set(parsed.favorites.filter(validCatalogId))],
+          status:Object.fromEntries(Object.entries(parsed.status).filter(([id,status])=>validCatalogId(id)&&["watching","completed","planned"].includes(status))),
+          episodes:Object.fromEntries(Object.entries(parsed.episodes).filter(([id,episode])=>validCatalogId(id)&&Number.isInteger(episode)&&episode>=0&&episode<=100000)),
+          records:sanitizeCachedRecords(parsed.records),
+          profile:typeof parsed.profile==="string"?parsed.profile.trim().slice(0,28)||"Alex":"Alex",
+          theme:parsed.theme==="light"?"light":"dark"
+        };
       } catch (error) {
         localStorage.removeItem("animeverse-data");
         setTimeout(() => notify("Anciennes données illisibles : une liste vierge a été créée."), 0);
@@ -323,6 +473,7 @@
       }
     }
     let data = loadData();
+    apiItems.push(...Object.values(data.records));
     let route = "discover";
     let query = "";
     let selectedGenre = "Tous";
@@ -340,9 +491,20 @@
     };
     const icon = (name,fill="none") => `<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || ""}</svg>`;
     const escapeHtml = value => String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-    const getAnime = id => anime.find(item=>item.id===id);
+    const getAnime = id => anime.find(item=>item.id===id)||apiItems.find(item=>item.id===id);
+    const extrasCache=new Map();
+    const extrasLoading=new Set();
+    const safeHttps=value=>{try{const url=new URL(value);return url.protocol==="https:"?url.href:"";}catch{return "";}};
     const genreList = ["Tous",...new Set(anime.flatMap(item=>item.genre))].sort((a,b)=>a==="Tous"?-1:b==="Tous"?1:a.localeCompare(b,"fr"));
     function save() {
+      const savedIds=new Set([...data.favorites,...Object.keys(data.status)].filter(id=>/^mal-\d+$/.test(id)));
+      const records={};
+      for(const id of savedIds) {
+        const item=getAnime(id);
+        const cached=item&&sanitizeCachedAnime(id,item);
+        if(cached) records[id]=cached;
+      }
+      data.records=records;
       localStorage.setItem("animeverse-data",JSON.stringify(data));
       updateProfile();
       updateNavCounts();
@@ -382,14 +544,16 @@
       const isFavorite=data.favorites.includes(item.id);
       const progress=data.episodes[item.id]||0;
       const status=data.status[item.id];
+      const title=displayedTitle(item);
+      const short=displayedShort(item);
       return `<article class="anime-card" data-card-id="${item.id}">
-        <button class="poster-button" data-detail="${item.id}" style="--poster:${item.color}" aria-label="Ouvrir la fiche de ${escapeHtml(item.title)}">
-          <span class="poster-sun"></span><span class="poster-orbit"></span><span class="poster-mark">${escapeHtml(item.mark)}</span>
+        <button class="poster-button" data-detail="${item.id}" data-fallback="${escapeHtml(initials(short))}" style="--poster:${item.color}" aria-label="Ouvrir la fiche de ${escapeHtml(title)}">
+          ${item.image?`<img class="poster-image" src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.remove()">`:""}
           ${route==="popular"?`<span class="rank">${String(index+1).padStart(2,"0")}</span>`:""}
-          <span class="poster-title">${escapeHtml(item.short)}</span><span class="poster-tag">${escapeHtml(item.genre[0])}${status==="watching"&&progress?` · Ép. ${progress}`:""}</span>
+          <span class="poster-title">${escapeHtml(title)}</span><span class="poster-tag">${escapeHtml(item.genre[0])}${status==="watching"&&progress?` · Ép. ${progress}`:""}</span>
         </button>
         <button class="heart-btn ${isFavorite?"is-favorite":""}" data-favorite="${item.id}" aria-label="${isFavorite?"Retirer des":"Ajouter aux"} favoris" aria-pressed="${isFavorite}">${icon("heart",isFavorite?"currentColor":"none")}</button>
-        <div class="card-info"><span class="card-title">${escapeHtml(item.title)}</span><div class="card-meta"><span>${item.year} · ${escapeHtml(item.genre[0])}</span><span class="rating">★ ${item.rating.toFixed(1)}</span></div></div>
+        <div class="card-info"><span class="card-title">${escapeHtml(title)}</span><div class="card-meta"><span>${item.year} · ${escapeHtml(item.genre[0])}</span><span class="rating">${item.rating?`★ ${item.rating.toFixed(1)}`:"—"}</span></div></div>
       </article>`;
     }
     function posterRow(items) { return items.length?`<div class="cards">${items.map((item,i)=>card(item,i)).join("")}</div>`:`<div class="empty-state"><strong>Rien à afficher pour l’instant</strong>Explore le catalogue et ajoute des séries à ta liste.</div>`; }
@@ -399,32 +563,34 @@
     function getFilteredItems(source=anime) {
       const normalized=query.toLocaleLowerCase("fr").normalize("NFD").replace(/\p{Diacritic}/gu,"");
       let results=source.filter(item=>{
-        const haystack=[item.title,item.short,item.studio,...item.genre].join(" ").toLocaleLowerCase("fr").normalize("NFD").replace(/\p{Diacritic}/gu,"");
+        const haystack=[item.title,item.short,item.englishTitle,item.studio,...item.genre].join(" ").toLocaleLowerCase("fr").normalize("NFD").replace(/\p{Diacritic}/gu,"");
         return (!normalized||haystack.includes(normalized))&&(selectedGenre==="Tous"||item.genre.includes(selectedGenre));
       });
       if(sortMode==="rating") results.sort((a,b)=>b.rating-a.rating);
       else if(sortMode==="year") results.sort((a,b)=>b.year-a.year);
       else if(route==="popular") results.sort((a,b)=>b.rating-a.rating);
-      else results.sort((a,b)=>anime.indexOf(a)-anime.indexOf(b));
+      else results.sort((a,b)=>catalog().indexOf(a)-catalog().indexOf(b));
       return results;
     }
     function hero(item) {
-      return `<section class="hero"><div class="hero-copy"><div class="overline">À découvrir · Sélection AnimeVerse</div><h1>${escapeHtml(item.short)}</h1><p class="hero-subtitle">${escapeHtml(item.title)}</p><div class="hero-meta"><span class="rating">★ ${item.rating.toFixed(1)}</span><span class="meta-dot"></span><span>${item.year}</span><span class="meta-dot"></span><span>${escapeHtml(item.genre.join(" · "))}</span><span class="meta-dot"></span><span>${item.episodes} ${item.episodes===1?"film":"épisodes"}</span></div><p class="hero-description">${escapeHtml(item.description)}</p><div class="actions"><button class="btn btn-primary" data-detail="${item.id}">${icon("explore")} Découvrir la fiche</button><button class="btn btn-quiet" data-favorite="${item.id}">${icon("heart",data.favorites.includes(item.id)?"currentColor":"none")} ${data.favorites.includes(item.id)?"Dans mes favoris":"Ajouter aux favoris"}</button></div></div><div class="hero-art" aria-hidden="true"></div></section>`;
+      return `<section class="hero"><div class="hero-copy"><div class="overline">À découvrir · Sélection AnimeVerse</div><h1>${escapeHtml(displayedShort(item))}</h1><p class="hero-subtitle">${escapeHtml(displayedTitle(item))}</p><div class="hero-meta"><span class="rating">${item.rating?`★ ${item.rating.toFixed(1)}`:"—"}</span><span class="meta-dot"></span><span>${item.year}</span><span class="meta-dot"></span><span>${escapeHtml(item.genre.join(" · "))}</span><span class="meta-dot"></span><span>${item.episodes?`${item.episodes} ${item.episodes===1?"film":"épisodes"}`:"Épisodes non renseignés"}</span></div><p class="hero-description">${escapeHtml(item.description)}</p><div class="actions"><button class="btn btn-primary" data-detail="${item.id}">${icon("explore")} Découvrir la fiche</button><button class="btn btn-quiet" data-favorite="${item.id}">${icon("heart",data.favorites.includes(item.id)?"currentColor":"none")} ${data.favorites.includes(item.id)?"Dans mes favoris":"Ajouter aux favoris"}</button></div></div>${item.image?`<img class="hero-art" src="${escapeHtml(item.image)}" alt="" onerror="this.remove()">`:`<div class="hero-art" aria-hidden="true"></div>`}</section>`;
     }
     function renderDiscover() {
       const featured=getAnime(featuredId);
       const continueItems=Object.entries(data.status).filter(([,status])=>status==="watching").map(([id])=>getAnime(id)).filter(Boolean);
-      const stats=[["explore",anime.length,"animes au catalogue"],["clock",continueItems.length,"séries en cours"],["heart",data.favorites.length,"dans tes favoris"],["popular",Object.values(data.episodes).reduce((sum,n)=>sum+n,0),"épisodes suivis"]];
+      const stats=[["explore",catalog().length,"animes chargés"],["clock",continueItems.length,"séries en cours"],["heart",data.favorites.length,"dans tes favoris"],["popular",Object.values(data.episodes).reduce((sum,n)=>sum+n,0),"épisodes suivis"]];
       const statHtml=stats.map(([name,value,label])=>`<div class="stat"><div class="stat-icon">${icon(name)}</div><div><strong>${value}</strong><span>${label}</span></div></div>`).join("");
       const featuredItems=anime.filter(item=>item.id!==featuredId).sort((a,b)=>b.rating-a.rating).slice(0,5);
       const continues=continueItems.length?continueItems.slice(0,3):anime.filter(item=>item.id==="solo-leveling"||item.id==="apothecary-diaries"||item.id==="spy-family");
-      return `${hero(featured)}<div class="stats">${statHtml}</div>${section("Les favoris de la communauté",featuredItems,"popular","Des univers à découvrir")}<section class="section"><div class="section-head"><div class="section-heading"><h2>${continueItems.length?"Reprendre ton suivi":"Pour commencer"}</h2><span>${continueItems.length?"Ta progression, sur cet appareil":"Choisis une série pour créer ta liste"}</span></div><button class="text-button" data-go="${continueItems.length?"watching":"explore"}">Tout voir →</button></div>${continueItems.length?`<div class="continue-grid">${continues.map(item=>{const progress=data.episodes[item.id]||0;return `<button class="progress-card" data-detail="${item.id}" style="text-align:left;cursor:pointer"><span class="mini-poster" data-mark="${escapeHtml(item.mark)}" style="--poster:${item.color}"></span><span class="progress-copy"><strong>${escapeHtml(item.short)}</strong><span>Épisode ${progress} sur ${item.episodes}</span><span class="progress-track"><i style="width:${Math.min(100,progress/item.episodes*100)}%"></i></span></span></button>`}).join("")}</div>`:posterRow(continues)}</section><footer class="footer">AnimeVerse · Un carnet personnel pour les histoires qui restent.</footer>`;
+      return `${hero(featured)}<div class="stats">${statHtml}</div>${section("Les favoris de la communauté",featuredItems,"popular","Des univers à découvrir")}<section class="section"><div class="section-head"><div class="section-heading"><h2>${continueItems.length?"Reprendre ton suivi":"Pour commencer"}</h2><span>${continueItems.length?"Ta progression, sur cet appareil":"Choisis une série pour créer ta liste"}</span></div><button class="text-button" data-go="${continueItems.length?"watching":"explore"}">Tout voir →</button></div>${continueItems.length?`<div class="continue-grid">${continues.map(item=>{const progress=data.episodes[item.id]||0;return `<button class="progress-card" data-detail="${item.id}" style="text-align:left;cursor:pointer"><span class="mini-poster" data-mark="${escapeHtml(initials(displayedShort(item)))}" style="--poster:${item.color}">${item.image?`<img src="${escapeHtml(item.image)}" alt="" loading="lazy" onerror="this.remove()" style="position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover">`:""}</span><span class="progress-copy"><strong>${escapeHtml(displayedShort(item))}</strong><span>Épisode ${progress} sur ${item.episodes}</span><span class="progress-track"><i style="width:${item.episodes?Math.min(100,progress/item.episodes*100):0}%"></i></span></span></button>`}).join("")}</div>`:posterRow(continues)}</section><footer class="footer">AnimeVerse · Catalogue public ; vérifie les disponibilités de diffusion dans ton pays.</footer>`;
     }
     function renderCatalog(title,description,source) {
-      const genres=["Tous",...new Set(anime.flatMap(item=>item.genre))].sort((a,b)=>a==="Tous"?-1:b==="Tous"?1:a.localeCompare(b,"fr"));
+      const genres=["Tous",...new Set(catalog().flatMap(item=>item.genre))].sort((a,b)=>a==="Tous"?-1:b==="Tous"?1:a.localeCompare(b,"fr"));
       const results=getFilteredItems(source);
       const chips=genres.map(genre=>`<button class="chip ${selectedGenre===genre?"active":""}" data-genre="${escapeHtml(genre)}">${escapeHtml(genre)}</button>`).join("");
-      return `<div class="section-head" style="margin-top:12px"><div class="section-heading"><h2>${title}</h2><span>${description}</span></div></div><div class="toolbar"><select id="sort-select" aria-label="Trier le catalogue"><option value="popular" ${sortMode==="popular"?"selected":""}>Ordre conseillé</option><option value="rating" ${sortMode==="rating"?"selected":""}>Mieux notés</option><option value="year" ${sortMode==="year"?"selected":""}>Plus récents</option></select><span class="result-count">${results.length} ${results.length===1?"résultat":"résultats"}${query?` pour « ${escapeHtml(query)} »`:""}</span></div><div class="chip-row" aria-label="Filtrer par genre">${chips}</div><div class="catalog-grid" id="catalog-grid">${results.length?results.map((item,i)=>card(item,i)).join(""):`<div class="empty-state"><strong>Aucun anime trouvé</strong>Essaie un autre titre ou enlève un filtre.<br><button class="btn" data-action="clear-filters">Effacer les filtres</button></div>`}</div><footer class="footer">Catalogue de démonstration · Recherche et filtres fonctionnent sans compte.</footer>`;
+      const notice=apiLoading?`<div class="catalog-notice" role="status">Recherche du catalogue et des jaquettes…</div>`:apiError?`<div class="catalog-notice error" role="status">${escapeHtml(apiError)} <button class="text-button" data-action="retry-catalog">Réessayer</button></div>`:apiPage?`<div class="catalog-notice">Catalogue en ligne · page ${apiPage}${apiHasNext?"":" · fin des résultats"}</div>`:`<div class="catalog-notice">Catalogue local disponible · connexion au catalogue mondial en cours.</div>`;
+      const more=apiHasNext&&["explore","popular"].includes(route)?`<div class="catalog-more"><button class="btn" data-action="load-more" ${apiLoading?"disabled":""}>Charger plus d’animes</button></div>`:"";
+      return `<div class="section-head" style="margin-top:12px"><div class="section-heading"><h2>${title}</h2><span>${description}</span></div></div><div class="toolbar"><select id="sort-select" aria-label="Trier le catalogue"><option value="popular" ${sortMode==="popular"?"selected":""}>Ordre conseillé</option><option value="rating" ${sortMode==="rating"?"selected":""}>Mieux notés</option><option value="year" ${sortMode==="year"?"selected":""}>Plus récents</option></select><span class="result-count">${results.length} ${results.length===1?"résultat":"résultats"}${query?` pour « ${escapeHtml(query)} »`:""}</span></div>${notice}<div class="chip-row" aria-label="Filtrer par genre">${chips}</div><div class="catalog-grid" id="catalog-grid">${results.length?results.map((item,i)=>card(item,i)).join(""):`<div class="empty-state"><strong>Aucun anime trouvé</strong>Essaie un autre titre ou enlève un filtre.<br><button class="btn" data-action="clear-filters">Effacer les filtres</button></div>`}</div>${more}<footer class="footer">Les fiches et jaquettes viennent du catalogue public Jikan/MyAnimeList. Les liens de lecture renvoient vers des offres légales.</footer>`;
     }
     function renderCalendar() {
       const days=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
@@ -439,22 +605,25 @@
       const active=navItems.find(item=>item.id===route);
       document.getElementById("breadcrumb").textContent=active?.label||"Paramètres";
       if(route==="discover") view.innerHTML=renderDiscover();
-      else if(route==="explore") view.innerHTML=renderCatalog("Explorer le catalogue","Filtre par genre, cherche un titre ou trie les résultats.",anime);
-      else if(route==="popular") view.innerHTML=renderCatalog("Les mieux notés","Une sélection d’animes appréciés.",anime.slice().sort((a,b)=>b.rating-a.rating));
-      else if(route==="favorites") view.innerHTML=renderCatalog("Mes favoris","Ta collection personnelle.",anime.filter(item=>data.favorites.includes(item.id)));
-      else if(route==="watching") view.innerHTML=renderCatalog("En cours","Les séries dont tu suis la progression.",anime.filter(item=>data.status[item.id]==="watching"));
+      else if(route==="explore") view.innerHTML=renderCatalog("Explorer le catalogue","Recherche mondiale, saisons et jaquettes officielles.",catalog());
+      else if(route==="popular") view.innerHTML=renderCatalog("Les mieux notés","Une sélection classée par note.",catalog().slice().sort((a,b)=>b.rating-a.rating));
+      else if(route==="favorites") view.innerHTML=renderCatalog("Mes favoris","Ta collection personnelle.",catalog().filter(item=>data.favorites.includes(item.id)));
+      else if(route==="watching") view.innerHTML=renderCatalog("En cours","Les séries dont tu suis la progression.",catalog().filter(item=>data.status[item.id]==="watching"));
       else if(route==="calendar") view.innerHTML=renderCalendar();
       else if(route==="settings") view.innerHTML=renderSettings();
       if(query&&document.getElementById("search").value!==query) document.getElementById("search").value=query;
       if(!query&&document.activeElement!==document.getElementById("search")) document.getElementById("search").value="";
     }
     function navigate(next) {
+      clearTimeout(searchTimer);
       route=next;
       selectedGenre="Tous";
       if(next==="popular") sortMode="rating";
       else if(next==="explore") sortMode="popular";
       if(next!=="explore"&&next!=="popular") query="";
       render();
+      if(next==="explore"&&apiTerm!==query&&!apiLoading) loadRemotePage(1,query);
+      else if(next==="explore"&&!apiPage&&!apiLoading) loadRemotePage(1,query);
       window.scrollTo({top:0,behavior:"smooth"});
     }
     function toggleFavorite(id) {
@@ -466,7 +635,7 @@
     function setStatus(id,status) {
       if(status==="none") delete data.status[id];
       else data.status[id]=status;
-      if(status==="completed") data.episodes[id]=getAnime(id).episodes;
+      if(status==="completed"&&getAnime(id).episodes) data.episodes[id]=getAnime(id).episodes;
       if(status==="watching"&&!data.episodes[id]) data.episodes[id]=1;
       save(); render();
       if(modal.open) openDetail(id);
@@ -474,6 +643,7 @@
     }
     function advanceEpisode(id,amount) {
       const item=getAnime(id);
+      if(!item||!item.episodes) { notify("Le nombre d’épisodes n’est pas encore connu."); return; }
       const next=Math.max(0,Math.min(item.episodes,(data.episodes[id]||0)+amount));
       if(next===0) delete data.episodes[id]; else data.episodes[id]=next;
       if(next===item.episodes&&item.episodes>1) data.status[id]="completed";
@@ -481,14 +651,90 @@
       save(); render(); openDetail(id);
       notify(next===item.episodes?"Bravo, série terminée !":`Progression mise à jour : épisode ${next}.`);
     }
+    function markEpisodeWatched(id,episode) {
+      const item=getAnime(id);
+      if(!item||!Number.isInteger(episode)||episode<1) return;
+      data.episodes[id]=Math.min(item.episodes||episode,Math.max(data.episodes[id]||0,episode));
+      data.status[id]=item.episodes&&data.episodes[id]>=item.episodes?"completed":"watching";
+      save(); render(); openDetail(id);
+      notify(`Épisode ${episode} marqué comme vu.`);
+    }
+    async function loadAnimeExtras(item) {
+      const container=document.getElementById("detail-extras");
+      if(!container) return;
+      if(!item.malId) { container.innerHTML='<p class="catalog-notice">Les détails de saisons et épisodes ne sont pas disponibles hors ligne.</p>'; return; }
+      if(extrasCache.has(item.id)) { container.innerHTML=renderAnimeExtras(item,extrasCache.get(item.id)); return; }
+      if(extrasLoading.has(item.id)) return;
+      extrasLoading.add(item.id);
+      container.innerHTML='<p class="catalog-notice">Chargement des saisons et des titres d’épisodes…</p>';
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),10000);
+      const readEndpoint=url=>fetch(url,{signal:controller.signal,headers:{Accept:"application/json"}}).then(response=>{if(!response.ok)throw new Error(`Le catalogue a répondu ${response.status}.`);return response.json();});
+      const [episodesResult,relationsResult]=await Promise.allSettled([
+        readEndpoint(`${API_BASE}/anime/${item.malId}/episodes?page=1`),
+        readEndpoint(`${API_BASE}/anime/${item.malId}/relations`)
+      ]);
+      clearTimeout(timeout);
+      const extras={
+        episodes:episodesResult.status==="fulfilled"?episodesResult.value.data||[]:[],
+        episodePage:1,
+        episodeHasNext:episodesResult.status==="fulfilled"&&Boolean(episodesResult.value.pagination?.has_next_page),
+        relations:relationsResult.status==="fulfilled"?relationsResult.value.data||[]:[],
+        failed:episodesResult.status==="rejected"&&relationsResult.status==="rejected"
+      };
+      extrasCache.set(item.id,extras);
+      extrasLoading.delete(item.id);
+      if(modal.open&&modal.dataset.animeId===item.id) {
+        const target=document.getElementById("detail-extras");
+        if(target) target.innerHTML=renderAnimeExtras(item,extras);
+      }
+    }
+    function renderAnimeExtras(item,extras) {
+      const relationNames={Sequel:"Suite",Prequel:"Préquelle","Alternative version":"Version alternative","Side story":"Histoire parallèle",Parent:"Série liée",Summary:"Résumé",Other:"Autre"};
+      const relations=extras.relations.flatMap(group=>(group.entry||[]).filter(entry=>entry.type==="anime"&&Number.isInteger(Number(entry.mal_id))).map(entry=>`<a href="https://myanimelist.net/anime/${Number(entry.mal_id)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.name)} · ${escapeHtml(relationNames[group.relation]||group.relation)}</a>`));
+      const visibleCount=episodeVisibleCounts.get(item.id)||12;
+      const episodes=extras.episodes.slice(0,visibleCount).map(episode=>`<li><span><strong>Épisode ${Number(episode.mal_id)||"—"} · ${escapeHtml(episode.title||"Titre non renseigné")}</strong>${episode.aired?`<small>${escapeHtml(episode.aired.slice(0,10))}</small>`:""}</span><button class="text-button" data-watch-episode="${item.id}" data-episode-number="${Number(episode.mal_id)||0}" ${!Number(episode.mal_id)?"disabled":""}>Marquer vu</button></li>`).join("");
+      const hasMore=visibleCount<extras.episodes.length||extras.episodeHasNext;
+      return `${relations.length?`<section class="season-list"><h3>Saisons et séries liées</h3>${relations.slice(0,8).join("")}</section>`:""}${episodes?`<section class="episode-list"><h3>Épisodes répertoriés</h3><ol>${episodes}</ol>${hasMore?`<button class="text-button" data-action="more-episodes" data-anime-id="${item.id}" ${episodeLoads.has(item.id)?"disabled":""}>${episodeLoads.has(item.id)?"Chargement…":"Afficher les épisodes suivants →"}</button>`:""}</section>`:""}${extras.failed?'<p class="catalog-notice">Les détails d’épisodes sont momentanément indisponibles.</p>':""}${!relations.length&&!episodes&&!extras.failed?'<p class="catalog-notice">Aucune saison ou liste d’épisodes supplémentaire trouvée.</p>':""}`;
+    }
+    const episodeVisibleCounts=new Map();
+    const episodeLoads=new Set();
+    async function showMoreEpisodes(id) {
+      const item=getAnime(id), extras=extrasCache.get(id);
+      if(!item||!extras||episodeLoads.has(id)) return;
+      const visible=episodeVisibleCounts.get(id)||12;
+      if(visible<extras.episodes.length) episodeVisibleCounts.set(id,visible+12);
+      else if(extras.episodeHasNext) {
+        episodeLoads.add(id);
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),10000);
+        try {
+          const response=await fetch(`${API_BASE}/anime/${item.malId}/episodes?page=${extras.episodePage+1}`,{signal:controller.signal,headers:{Accept:"application/json"}});
+          if(!response.ok) throw new Error(`Le catalogue a répondu ${response.status}.`);
+          const result=await response.json();
+          extras.episodes.push(...(result.data||[]));
+          extras.episodePage+=1;
+          extras.episodeHasNext=Boolean(result.pagination?.has_next_page);
+          episodeVisibleCounts.set(id,visible+12);
+        } catch(error) { notify(error.name==="AbortError"?"La liste des épisodes a expiré. Réessaie.":error.message||"Impossible de charger la suite des épisodes."); }
+        finally { clearTimeout(timeout); episodeLoads.delete(id); }
+      }
+      const target=document.getElementById("detail-extras");
+      if(target) target.innerHTML=renderAnimeExtras(item,extras);
+    }
     function openDetail(id) {
       const item=getAnime(id);
       if(!item) return;
       const progress=data.episodes[id]||0;
       const status=data.status[id]||"none";
       const favorite=data.favorites.includes(id);
-      modal.innerHTML=`<button class="icon-button dialog-close" data-action="close-modal" aria-label="Fermer">×</button><div class="detail-layout"><div class="detail-poster" data-mark="${escapeHtml(item.mark)}" style="--poster:${item.color}"></div><div class="detail-copy"><div class="overline">${escapeHtml(item.studio)}</div><h2 id="modal-title">${escapeHtml(item.title)}</h2><div class="hero-meta"><span class="rating">★ ${item.rating.toFixed(1)}</span><span class="meta-dot"></span><span>${item.year}</span><span class="meta-dot"></span><span>${item.episodes===1?"Film":`${item.episodes} épisodes`}</span></div><div class="detail-tags">${item.genre.map(genre=>`<span>${escapeHtml(genre)}</span>`).join("")}</div><div class="detail-controls"><select data-status="${id}" aria-label="Statut de visionnage"><option value="none" ${status==="none"?"selected":""}>Pas dans ma liste</option><option value="planned" ${status==="planned"?"selected":""}>À voir</option><option value="watching" ${status==="watching"?"selected":""}>En cours</option><option value="completed" ${status==="completed"?"selected":""}>Terminé</option></select><button class="btn ${favorite?"btn-primary":""}" data-favorite="${id}">${icon("heart",favorite?"currentColor":"none")} ${favorite?"Dans mes favoris":"Favori"}</button></div><div class="episode-row"><div><strong>${item.episodes===1?"Film":"Ma progression"}</strong><span>${item.episodes===1?"Un film":"Épisode "+progress+" sur "+item.episodes}</span></div>${item.episodes>1?`<div class="actions"><button class="icon-button" data-episode="${id}" data-step="-1" aria-label="Épisode précédent" ${progress<=0?"disabled":""}>−</button><button class="icon-button" data-episode="${id}" data-step="1" aria-label="Marquer l’épisode suivant" ${progress>=item.episodes?"disabled":""}>+</button></div>`:""}</div></div><div class="detail-description"><p>${escapeHtml(item.description)}</p>${item.schedule?`<p><strong>Diffusion indicative :</strong> ${escapeHtml(item.schedule)} à ${escapeHtml(item.release)}.</p>`:""}<p>AnimeVerse t’aide à découvrir et organiser ton suivi. La lecture vidéo n’est pas incluse.</p></div></div>`;
+      const title=displayedTitle(item);
+      const trailer=safeHttps(item.trailerUrl);
+      const justWatch=`https://www.justwatch.com/fr/recherche?q=${encodeURIComponent(title)}`;
+      modal.dataset.animeId=id;
+      modal.innerHTML=`<button class="icon-button dialog-close" data-action="close-modal" aria-label="Fermer">×</button><div class="detail-layout"><div class="detail-poster" data-mark="${escapeHtml(initials(displayedShort(item)))}" style="--poster:${item.color}">${item.image?`<img src="${escapeHtml(item.image)}" alt="Affiche de ${escapeHtml(title)}" onerror="this.remove()">`:""}</div><div class="detail-copy"><div class="overline">${escapeHtml(item.studio)}</div><h2 id="modal-title">${escapeHtml(title)}</h2><div class="hero-meta"><span class="rating">${item.rating?`★ ${item.rating.toFixed(1)}`:"—"}</span><span class="meta-dot"></span><span>${item.year}</span><span class="meta-dot"></span><span>${item.episodes===1?"Film":item.episodes?`${item.episodes} épisodes`:"Épisodes non renseignés"}</span></div><div class="detail-tags">${item.genre.map(genre=>`<span>${escapeHtml(genre)}</span>`).join("")}</div><div class="detail-controls"><select data-status="${id}" aria-label="Statut de visionnage"><option value="none" ${status==="none"?"selected":""}>Pas dans ma liste</option><option value="planned" ${status==="planned"?"selected":""}>À voir</option><option value="watching" ${status==="watching"?"selected":""}>En cours</option><option value="completed" ${status==="completed"?"selected":""}>Terminé</option></select><button class="btn ${favorite?"btn-primary":""}" data-favorite="${id}">${icon("heart",favorite?"currentColor":"none")} ${favorite?"Dans mes favoris":"Favori"}</button></div><div class="episode-row"><div><strong>${item.episodes===1?"Film":"Ma progression"}</strong><span>${item.episodes===1?"Un film":item.episodes?`Épisode ${progress} sur ${item.episodes}`:"Nombre d’épisodes indisponible"}</span></div>${item.episodes>1?`<div class="actions"><button class="icon-button" data-episode="${id}" data-step="-1" aria-label="Épisode précédent" ${progress<=0?"disabled":""}>−</button><button class="icon-button" data-episode="${id}" data-step="1" aria-label="Marquer l’épisode suivant" ${progress>=item.episodes?"disabled":""}>+</button></div>`:""}</div><div class="detail-links"><a class="btn btn-primary" href="${justWatch}" target="_blank" rel="noopener noreferrer">Où regarder légalement en France ↗</a>${trailer?`<a class="btn" href="${trailer}" target="_blank" rel="noopener noreferrer">Bande-annonce ↗</a>`:""}</div></div><div class="detail-description"><p>${escapeHtml(item.description)}</p><p>AnimeVerse ne diffuse pas d’épisodes protégés. Les liens ci-dessus indiquent les services légaux et les bandes-annonces.</p><div id="detail-extras"></div></div></div>`;
       if(!modal.open) modal.showModal();
+      loadAnimeExtras(item);
     }
     function openSettings() { navigate("settings"); }
     function exportData() {
@@ -503,8 +749,11 @@
       if(file.size>500000) { notify("Fichier trop volumineux pour une sauvegarde AnimeVerse."); return; }
       try {
         const imported=JSON.parse(await file.text());
-        if(imported.version!==1||!Array.isArray(imported.favorites)||typeof imported.status!=="object"||typeof imported.episodes!=="object") throw new Error("Le fichier ne ressemble pas à une sauvegarde AnimeVerse.");
-        data={...initialData,...imported,profile:typeof imported.profile==="string"?imported.profile.slice(0,28):"Alex",favorites:imported.favorites.filter(id=>getAnime(id)),status:Object.fromEntries(Object.entries(imported.status).filter(([id,value])=>getAnime(id)&&["watching","completed","planned"].includes(value))),episodes:Object.fromEntries(Object.entries(imported.episodes).filter(([id,value])=>getAnime(id)&&Number.isInteger(value)&&value>=0&&value<=getAnime(id).episodes)),theme:imported.theme==="light"?"light":"dark"};
+        if(imported.version!==1||!Array.isArray(imported.favorites)||!imported.status||typeof imported.status!=="object"||Array.isArray(imported.status)||!imported.episodes||typeof imported.episodes!=="object"||Array.isArray(imported.episodes)) throw new Error("Le fichier ne ressemble pas à une sauvegarde AnimeVerse.");
+        const records=sanitizeCachedRecords(imported.records);
+        apiItems.splice(0,apiItems.length,...Object.values(records));
+        const known=id=>getAnime(id)||records[id];
+        data={...initialData,...imported,records,profile:typeof imported.profile==="string"?imported.profile.slice(0,28):"Alex",favorites:imported.favorites.filter(id=>typeof id==="string"&&known(id)),status:Object.fromEntries(Object.entries(imported.status).filter(([id,value])=>known(id)&&["watching","completed","planned"].includes(value))),episodes:Object.fromEntries(Object.entries(imported.episodes).filter(([id,value])=>known(id)&&Number.isInteger(value)&&value>=0&&value<=(known(id).episodes||value))),theme:imported.theme==="light"?"light":"dark"};
         save(); applyTheme(); render(); notify("Sauvegarde importée.");
       } catch(error) { notify(error instanceof SyntaxError?"Ce fichier JSON est invalide.":error.message||"Impossible d’importer ce fichier."); }
     }
@@ -516,6 +765,9 @@
       else if(action==="save-name") { const input=document.getElementById("name-input"); data.profile=input.value.trim().slice(0,28)||"Alex"; save(); render(); notify("Profil enregistré."); }
       else if(action==="export") exportData();
       else if(action==="import") document.getElementById("import-file").click();
+      else if(action==="load-more") loadRemotePage(apiPage+1,query);
+      else if(action==="retry-catalog") loadRemotePage(Math.max(1,apiPage),query);
+      else if(action==="more-episodes") showMoreEpisodes(element.dataset.animeId);
       else if(action==="reset") {
         if(window.confirm("Effacer tes favoris, ta progression et ton profil enregistrés sur cet appareil ?")) { data=structuredClone(initialData); save(); applyTheme(); render(); notify("Tes données locales ont été réinitialisées."); }
       } else if(action==="clear-filters") { query=""; selectedGenre="Tous"; sortMode="popular"; document.getElementById("search").value=""; render(); }
@@ -530,6 +782,8 @@
       if(favoriteButton) { toggleFavorite(favoriteButton.dataset.favorite); return; }
       const episodeButton=event.target.closest("[data-episode]");
       if(episodeButton) { advanceEpisode(episodeButton.dataset.episode,Number(episodeButton.dataset.step)); return; }
+      const watchedButton=event.target.closest("[data-watch-episode]");
+      if(watchedButton) { markEpisodeWatched(watchedButton.dataset.watchEpisode,Number(watchedButton.dataset.episodeNumber)); return; }
       const genreButton=event.target.closest("[data-genre]");
       if(genreButton) { selectedGenre=genreButton.dataset.genre; render(); return; }
       const goButton=event.target.closest("[data-go]");
@@ -546,6 +800,10 @@
       query=event.target.value.trim();
       if(query&&route!=="explore") { route="explore"; selectedGenre="Tous"; sortMode="popular"; }
       render();
+      if(route==="explore") {
+        clearTimeout(searchTimer);
+        searchTimer=setTimeout(()=>loadRemotePage(1,query),550);
+      }
       const input=document.getElementById("search");
       input.focus(); input.setSelectionRange(query.length,query.length);
     });
@@ -555,6 +813,7 @@
     });
     modal.addEventListener("click",event=>{ if(event.target===modal) modal.close(); });
     applyTheme(); updateProfile(); render();
+    loadRemotePage(1,"");
   </script>
 </body>
 </html>
