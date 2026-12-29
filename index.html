@@ -164,8 +164,7 @@ function openGameDetails(game){
   $("#dialogCategory").textContent=game[1];
   $("#dialogDescription").textContent=game[2]+" Clique sur le bouton ci-dessous pour retrouver toutes les informations sur le site officiel.";
   $("#dialogOfficial").href=game[5];
-  const image=$("#dialogImage");image.alt="Visuel de "+game[0];image.src=game[3];
-  image.onerror=()=>{image.onerror=null;image.removeAttribute("src");image.alt=game[4]+" — visuel non disponible"};
+  const image=$("#dialogImage");setupGameImage(image,game,true);
   if(typeof gameDialog.showModal==="function")gameDialog.showModal();
   else gameDialog.setAttribute("open","");
 }
