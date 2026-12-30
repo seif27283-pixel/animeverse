@@ -104,7 +104,12 @@ async function analyzeClothingPhoto(file){
   const bitmap=await createImageBitmap(file);
   try{
     if(bitmap.width<200||bitmap.height<200)throw new Error("La photo est trop petite. Prends une photo plus nette de ton article.");
-    const predictions=await model.classify(bitmap,5);
+    const canvas=document.createElement("canvas");
+    const scale=Math.min(1,512/Math.max(bitmap.width,bitmap.height));
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+    const predictions=await model.classify(canvas,5);
     const allowedWords=["jersey","sweatshirt","suit","cardigan","sock","shoe","sneaker","running shoe","loafer","sandal","clog","boot","purse","handbag","backpack","bag","miniskirt","skirt","dress","gown","jean","denim","coat","jacket","shirt","t-shirt","maillot","scarf","hat","cap","bow tie","tie","belt","sunglasses","abaya","kimono","trench","overcoat","fur coat","bikini","swimming trunks","mitten","glove","necklace","earring","ring","watch"];
     const match=predictions.find(p=>allowedWords.some(word=>p.className.toLowerCase().includes(word))&&p.probability>=0.04);
     if(!match){
