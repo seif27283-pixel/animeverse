@@ -63,7 +63,7 @@ footer{background:#262e27;color:#f5f4ed;margin-top:35px;padding:35px 0 22px}.foo
 </form></div></div>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const supabase=createClient("https://xpysjiyrzhgqslgsxced.supabase.co","sb_publishable_wPgzIoGO_K-DhC5ZthEfeg_TDB9cQ-t");
+const supabase=createClient("https://xpysjiyrzhgqslgsxced.supabase.co","sb_publishable_wPgzIoGO_K-DhC5ZthEfeg_TDB9cQ-t",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:"clovia-auth-session"}});
 let currentUser=null;
 const $=s=>document.querySelector(s);let listings=[];
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem("clovia-favorites")||"[]"))}catch{}
