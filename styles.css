@@ -81,3 +81,11 @@ input,select,textarea{font-size:16px}
   .cat:hover img,.product:hover .photo img{transform:none;filter:saturate(1.08)}
 }
 @media(prefers-reduced-motion:reduce){.hero-copy,.hero-art,.strip>div,.sectionhead,.cat,.product,.sellband{animation:none}}
+
+/* Suggestions de marques : menu visible et facile à toucher sur mobile */
+.brand-autocomplete{position:relative;width:100%}
+.autocomplete-options{position:absolute;z-index:1000;top:calc(100% + 5px);left:0;right:0;max-height:230px;overflow-y:auto;background:#fff;border:1px solid #dfe5dc;border-radius:12px;box-shadow:0 12px 30px #18231820;padding:5px}
+.autocomplete-options[hidden]{display:none}
+.autocomplete-option{display:flex;align-items:center;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.autocomplete-option:hover,.autocomplete-option:focus-visible,.autocomplete-option[aria-selected="true"]{background:#edf3e9;outline:none}
+@media(max-width:620px){.autocomplete-options{max-height:38vh}.autocomplete-option{min-height:48px}}
