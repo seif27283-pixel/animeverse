@@ -69,3 +69,15 @@ input,select,textarea{font-size:16px}
 }
 @media(max-width:380px){.navright .btn{font-size:11px;padding:9px 10px}.categories{gap:8px}.cat{height:150px}.products{gap:8px}.pinfo{padding:9px}.ptitle{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Animations légères et cohérentes */
+@keyframes clovia-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero-copy,.hero-art,.strip>div,.sectionhead,.cat,.product,.sellband{animation:clovia-rise .55s cubic-bezier(.2,.7,.25,1) both}
+.hero-art{animation-delay:.08s}.strip>div:nth-child(2){animation-delay:.06s}.strip>div:nth-child(3){animation-delay:.12s}
+.cat:nth-child(2){animation-delay:.04s}.cat:nth-child(3){animation-delay:.08s}.cat:nth-child(4){animation-delay:.12s}.cat:nth-child(5){animation-delay:.16s}
+@media(hover:none){
+  .cat:hover,.product:hover,.btn:hover,.avatarchoice:hover{transform:none}
+  .cat:hover,.product:hover{box-shadow:0 7px 22px #20231f12}
+  .cat:hover img,.product:hover .photo img{transform:none;filter:saturate(1.08)}
+}
+@media(prefers-reduced-motion:reduce){.hero-copy,.hero-art,.strip>div,.sectionhead,.cat,.product,.sellband{animation:none}}
