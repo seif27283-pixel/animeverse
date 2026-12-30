@@ -62,9 +62,11 @@ footer{background:#262e27;color:#f5f4ed;margin-top:35px;padding:35px 0 22px}.foo
 <div class="formgroup"><label for="condition">Dans quel état est-il ?</label><select id="condition"><option>Très bon état</option><option>Neuf avec étiquette</option><option>Bon état</option><option>État satisfaisant</option></select></div>
 <div class="formgroup"><label for="description">Raconte-nous un peu plus <span class="optional">(facultatif)</span></label><textarea id="description" maxlength="300" placeholder="Couleur, coupe, matière… Qu'est-ce qui rend cet article spécial ?" ></textarea><small class="field-hint">300 caractères maximum.</small></div></div>
 <div class="sell-section"><div class="sell-section-title"><span>03</span><div><b>La photo de ton article</b><small>Une belle photo aide à attirer l'attention.</small></div></div>
-<div class="photo-upload"><div class="camera-mark">⌁</div><label for="itemPhoto">Prends une photo <em>*</em></label><p>Photographie ton vêtement, tes chaussures ou ton accessoire avec ton appareil.</p><input id="itemPhoto" type="file" accept="image/*" capture="environment" required><small class="field-hint">JPG, PNG ou WEBP · 5 Mo maximum. CLOVIA vérifie gratuitement que le fichier est bien une image lisible. Choisis une photo de ton vêtement, chaussure ou accessoire.</small></div><p id="photoCheckStatus" class="notice" role="status" hidden></p></div>
-<div class="sell-note"><span>♡</span><p><b>Un petit rappel</b> Publie une vraie photo de ton article, sans capture d’écran ni catalogue. Pour le moment, le contrôle est technique et ne reconnaît pas automatiquement le contenu de l’image. Les paiements et les livraisons ne sont pas encore disponibles.</p></div><button class="btn sell-submit" type="submit">Publier mon article <span>→</span></button><p class="sell-legal">En publiant, tu confirmes que les informations et la photo correspondent à ton article.</p>
+<div class="photo-upload"><div class="camera-mark">⌁</div><label for="itemPhoto">Prends une photo <em>*</em></label><p>Photographie ton vêtement, tes chaussures ou ton accessoire avec ton appareil.</p><input id="itemPhoto" type="file" accept="image/*" capture="environment" required><small class="field-hint">JPG, PNG ou WEBP · 5 Mo maximum. Une IA gratuite analyse la photo sur ton appareil pour vérifier qu’elle montre un vêtement, des chaussures ou un accessoire. Au premier usage, le modèle doit être téléchargé.</small></div><p id="photoCheckStatus" class="notice" role="status" hidden></p></div>
+<div class="sell-note"><span>♡</span><p><b>Un petit rappel</b> L’IA aide à repérer les photos qui ne montrent pas un article de mode, mais elle peut se tromper. Utilise une photo nette de ton propre article. Les paiements et les livraisons ne sont pas encore disponibles.</p></div><button class="btn sell-submit" type="submit">Publier mon article <span>→</span></button><p class="sell-legal">En publiant, tu confirmes que les informations et la photo correspondent à ton article.</p>
 </form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js" crossorigin="anonymous"></script>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const supabase=createClient("https://xpysjiyrzhgqslgsxced.supabase.co","sb_publishable_wPgzIoGO_K-DhC5ZthEfeg_TDB9cQ-t",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:"clovia-auth-session"}});
@@ -89,7 +91,58 @@ $("#signOutBtn").addEventListener("click",async()=>{const {error}=await supabase
 supabase.auth.getSession().then(async({data,error})=>{currentUser=data.session?.user||null;if(currentUser)profileName=currentUser.user_metadata?.pseudo||"";updateProfileUI();await loadListings();if(currentUser)renderAccount()}).catch(()=>{updateProfileUI();loadListings()});
 supabase.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;if(currentUser){profileName=currentUser.user_metadata?.pseudo||profileName;updateProfileUI();if(event==="SIGNED_IN"&&session)showWelcome(profileName)}else updateProfileUI()});
 function closeSideMenu(){$("#sideMenu").classList.remove("open");$("#sideOverlay").classList.remove("open")}$("#menuToggle").addEventListener("click",()=>{$("#sideMenu").classList.add("open");$("#sideOverlay").classList.add("open")});$("#menuClose").addEventListener("click",closeSideMenu);$("#sideOverlay").addEventListener("click",closeSideMenu);$("#menuMyAccount").addEventListener("click",()=>{closeSideMenu();openAccount()});$("#menuSettings").addEventListener("click",()=>{closeSideMenu();openAccount();authMessage("Les paramètres du compte seront ajoutés ici prochainement.")});$("#menuFavorites").addEventListener("click",()=>{closeSideMenu();$("#favoritesBtn").click()});$("#menuLogout").addEventListener("click",()=>{closeSideMenu();$("#signOutBtn").click()});document.querySelectorAll(".side-menu a").forEach(a=>a.addEventListener("click",closeSideMenu));$("#browseDemo").addEventListener("click",closeAccount);$("#closeModal").addEventListener("click",closeModal);$("#sellModal").addEventListener("click",e=>{if(e.target===$("#sellModal"))closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeAccount()}});
-$("#sellForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser){closeModal();openAccount();return}const title=$("#itemTitle").value.trim(),price=Number($("#price").value),file=$("#itemPhoto").files?.[0]||null;if(!title||!Number.isFinite(price)||price<=0)return;if(!file){authMessage("Prends une photo de ton article avant de publier.",true);return}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){authMessage("Choisis une photo JPG, PNG ou WEBP de 5 Mo maximum.",true);return}const submit=$("#sellForm button[type=submit]"),status=$("#photoCheckStatus");submit.disabled=true;submit.textContent="Vérification…";status.hidden=false;status.textContent="Vérification gratuite du fichier photo…";let uploadedPath=null;try{const bitmap=await createImageBitmap(file);const validImage=bitmap.width>=200&&bitmap.height>=200;bitmap.close();if(!validImage)throw new Error("La photo est trop petite. Prends une photo plus nette de ton article.");status.textContent="Image lisible. Enregistrement de ton annonce…";submit.textContent="Publication…";const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";uploadedPath=currentUser.id+"/"+crypto.randomUUID()+"."+ext;const {error:uploadError}=await supabase.storage.from("clovia-listing-photos").upload(uploadedPath,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;const imageUrl=supabase.storage.from("clovia-listing-photos").getPublicUrl(uploadedPath).data.publicUrl;const {error}=await supabase.from("listings").insert({seller_id:currentUser.id,seller_name:currentUser.user_metadata?.pseudo||currentUser.email||"Membre",title,brand:$("#brand").value.trim()||null,price,size:$("#size").value.trim()||null,category:$("#itemCategory").value,item_condition:$("#condition").value,image_url:imageUrl,description:$("#description").value.trim()});if(error)throw error;$("#sellForm").reset();status.hidden=true;closeModal();showFavorites=false;$("#search").value="";$("#category").value="Toutes";await loadListings();$("#catalogue").scrollIntoView({behavior:"smooth"})}catch(err){if(uploadedPath)await supabase.storage.from("clovia-listing-photos").remove([uploadedPath]);status.hidden=false;status.textContent=err.message||"Publication impossible. Réessaie.";authMessage(err.message||"Publication impossible. Réessaie.",true)}finally{submit.disabled=false;submit.textContent="Publier l'annonce"}});
+let clothingModelPromise=null;
+async function analyzeClothingPhoto(file){
+  if(!window.tf||!window.mobilenet)throw new Error("L’IA gratuite n’a pas pu se charger. Vérifie ta connexion puis réessaie.");
+  if(!clothingModelPromise){
+    clothingModelPromise=(async()=>{
+      await window.tf.ready();
+      return await window.mobilenet.load({version:2,alpha:1.0});
+    })().catch(err=>{clothingModelPromise=null;throw err});
+  }
+  const model=await clothingModelPromise;
+  const bitmap=await createImageBitmap(file);
+  try{
+    if(bitmap.width<200||bitmap.height<200)throw new Error("La photo est trop petite. Prends une photo plus nette de ton article.");
+    const predictions=await model.classify(bitmap,5);
+    const allowedWords=["jersey","sweatshirt","suit","cardigan","sock","shoe","sneaker","running shoe","loafer","sandal","clog","boot","purse","handbag","backpack","bag","miniskirt","skirt","dress","gown","jean","denim","coat","jacket","shirt","t-shirt","maillot","scarf","hat","cap","bow tie","tie","belt","sunglasses","abaya","kimono","trench","overcoat","fur coat","bikini","swimming trunks","mitten","glove","necklace","earring","ring","watch"];
+    const match=predictions.find(p=>allowedWords.some(word=>p.className.toLowerCase().includes(word))&&p.probability>=0.04);
+    if(!match){
+      const labels=predictions.slice(0,2).map(p=>p.className).join(", ");
+      throw new Error("L’IA ne reconnaît pas clairement un vêtement, des chaussures ou un accessoire sur cette photo"+(labels?". Elle détecte plutôt : "+labels+".":". Essaie une photo plus nette, avec l’article seul."));
+    }
+    return match.className;
+  }finally{bitmap.close()}
+}
+$("#sellForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!currentUser){closeModal();openAccount();return}
+  const title=$("#itemTitle").value.trim(),price=Number($("#price").value),file=$("#itemPhoto").files?.[0]||null;
+  if(!title||!Number.isFinite(price)||price<=0)return;
+  if(!file){authMessage("Prends une photo de ton article avant de publier.",true);return}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){authMessage("Choisis une photo JPG, PNG ou WEBP de 5 Mo maximum.",true);return}
+  const submit=$("#sellForm button[type=submit]"),status=$("#photoCheckStatus");
+  submit.disabled=true;submit.textContent="Analyse IA…";status.hidden=false;
+  status.textContent="Préparation de l’IA gratuite. Au premier usage, le modèle doit être téléchargé sur ton appareil.";
+  let uploadedPath=null;
+  try{
+    const detected=await analyzeClothingPhoto(file);
+    status.textContent="Photo acceptée par l’IA ("+detected+"). Enregistrement de ton annonce…";
+    submit.textContent="Publication…";
+    const ext=file.type==="image/jpeg"?"jpg":file.type==="image/png"?"png":"webp";
+    uploadedPath=currentUser.id+"/"+crypto.randomUUID()+"."+ext;
+    const {error:uploadError}=await supabase.storage.from("clovia-listing-photos").upload(uploadedPath,file,{contentType:file.type,upsert:false});
+    if(uploadError)throw uploadError;
+    const imageUrl=supabase.storage.from("clovia-listing-photos").getPublicUrl(uploadedPath).data.publicUrl;
+    const {error}=await supabase.from("listings").insert({seller_id:currentUser.id,seller_name:currentUser.user_metadata?.pseudo||currentUser.email||"Membre",title,brand:$("#brand").value.trim()||null,price,size:$("#size").value.trim()||null,category:$("#itemCategory").value,item_condition:$("#condition").value,image_url:imageUrl,description:$("#description").value.trim()});
+    if(error)throw error;
+    $("#sellForm").reset();status.hidden=true;closeModal();showFavorites=false;$("#search").value="";$("#category").value="Toutes";await loadListings();$("#catalogue").scrollIntoView({behavior:"smooth"});
+  }catch(err){
+    if(uploadedPath)await supabase.storage.from("clovia-listing-photos").remove([uploadedPath]);
+    status.hidden=false;status.textContent=err.message||"Publication impossible. Réessaie.";
+    authMessage(err.message||"Publication impossible. Réessaie.",true);
+  }finally{submit.disabled=false;submit.textContent="Publier mon article"}
+});
 $("#search").addEventListener("input",()=>{showFavorites=false;render()});$("#category").addEventListener("change",()=>{showFavorites=false;document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat===$("#category").value));render()});$("#sort").addEventListener("change",render);$("#favoritesBtn").addEventListener("click",()=>{showFavorites=!showFavorites;$("#favoritesBtn").textContent=showFavorites?"♥":"♡";$("#category").value="Toutes";document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));render();$("#catalogue").scrollIntoView({behavior:"smooth"})});document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{$("#category").value=b.dataset.cat;showFavorites=false;$("#favoritesBtn").textContent="♡";document.querySelectorAll(".cat").forEach(c=>c.classList.toggle("active",c===b));render();$("#catalogue").scrollIntoView({behavior:"smooth"})}));$("#year").textContent=new Date().getFullYear();render();
 </script>
 </body></html>
