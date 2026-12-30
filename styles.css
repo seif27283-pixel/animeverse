@@ -89,3 +89,11 @@ input,select,textarea{font-size:16px}
 .autocomplete-option{display:flex;align-items:center;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .autocomplete-option:hover,.autocomplete-option:focus-visible,.autocomplete-option[aria-selected="true"]{background:#edf3e9;outline:none}
 @media(max-width:620px){.autocomplete-options{max-height:38vh}.autocomplete-option{min-height:48px}}
+
+.field-autocomplete{position:relative;width:100%}
+.field-autocomplete .autocomplete-options{position:absolute;z-index:1000;top:calc(100% + 5px);left:0;right:0;max-height:230px;overflow-y:auto;background:#fff;border:1px solid #dfe5dc;border-radius:12px;box-shadow:0 12px 30px #18231820;padding:5px}
+.description-ideas{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}
+.description-ideas span{font-size:12px;color:#777}
+.description-ideas button{border:1px solid #dfe5dc;border-radius:20px;padding:7px 10px;min-height:34px;background:#f7f8f4;color:#40523e;font-size:12px}
+.description-ideas button:active{background:#e8efe3}
+@media(max-width:620px){.field-autocomplete .autocomplete-options{max-height:38vh}.description-ideas button{min-height:40px}}
